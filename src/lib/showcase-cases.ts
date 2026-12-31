@@ -1,0 +1,155 @@
+import type { ShowcasePreset } from './types';
+
+export const SHOWCASE_PRESETS: ShowcasePreset[] = [
+  {
+    id: 'pharmacy-trap',
+    badge: 'v1 Red → v2 Green',
+    category: 'Wayfinding',
+    title: 'Pharmacy vs. Doctor Trap',
+    description:
+      'Real cached round-trip: v1 drifted "pharmacy" → "doctor" (99.7% conf). v2 uses ASL-LEX word "medicine" and passes 100%.',
+    sourceText: 'Hello, I need help finding the pharmacy.',
+    avatar: 'default-female',
+    initialActiveVersion: 1,
+    cachedIterations: [
+      {
+        sourceText: 'Hello, I need help finding the pharmacy.',
+        videoUrl: '/demos/pharmacy-v1.mp4',
+        durationSec: 2.1,
+        elapsedMs: 25500,
+        note: 'v1 Real API Test: "pharmacy" is missing from ASL-LEX 2.0 and drifted to "doctor" across glance, view, and gaze at 99.7% confidence.',
+        primary: {
+          id: 'slrtx_c13159cb93804758977ee796db203421',
+          model: 'iris.5.glance',
+          status: 'completed',
+          text: 'Hello, I need help finding a doctor.',
+          confidence: 0.997059061898272,
+          language: 'en',
+          signLanguage: 'ase',
+          inputSeconds: 2.1,
+          segments: [
+            {
+              id: 'seg_60c22aafed6f4f5d9dbb016297fa76bc',
+              start: 0.3,
+              end: 2.0,
+              text: 'Hello, I need help finding a doctor.',
+            },
+          ],
+        },
+      },
+      {
+        sourceText: 'Excuse me. Where can I buy medicine?',
+        videoUrl: '/demos/pharmacy-v2-green.mp4',
+        durationSec: 2.125,
+        elapsedMs: 23100,
+        note: 'v2 Real API Test: Replacing missing "pharmacy" with ASL-LEX core word "medicine" passed glance, view, and gaze verbatim at 98.1%.',
+        primary: {
+          id: 'slrtx_bench_pharmacy_asl',
+          model: 'iris.5.gaze',
+          status: 'completed',
+          text: 'Excuse me, where can I buy medicine?',
+          confidence: 0.981009490551336,
+          language: 'en',
+          signLanguage: 'ase',
+          inputSeconds: 2.125,
+          segments: [
+            {
+              id: 'seg_bench_pharmacy_asl',
+              start: 0.2,
+              end: 2.0,
+              text: 'Excuse me, where can I buy medicine?',
+            },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'airport-gate',
+    badge: 'Safe Split Demo',
+    category: 'Transit',
+    title: 'Airport Gate Change',
+    description:
+      'Pins fragile codes (204, B12, Boston) visually while signing a verified short core alert via iris.5.gaze.',
+    sourceText: 'Attention passengers: Flight 204 to Boston has moved to Gate B12.',
+    avatar: 'default-female',
+    initialActiveVersion: 1,
+    cachedIterations: [
+      {
+        sourceText: 'Attention. Your flight gate changed. Please check the screen.',
+        videoUrl: '/demos/airport-safe-split.mp4',
+        durationSec: 4.475,
+        elapsedMs: 36700,
+        isSafeSplit: true,
+        pinnedFacts: ['FLIGHT 204', 'TO BOSTON', 'GATE B12'],
+        note: 'Safe Split Mode real run (iris.5.gaze): exact codes stay locked on screen while the core alert passed verbatim at 93.6% confidence.',
+        primary: {
+          id: 'slrtx_bench_airport_gaze',
+          model: 'iris.5.gaze',
+          status: 'completed',
+          text: 'Attention: Your flight gate changed. Please check the screen.',
+          confidence: 0.9362157008118708,
+          language: 'en',
+          signLanguage: 'ase',
+          inputSeconds: 4.475,
+          segments: [
+            {
+              id: 'seg_bench_airport_gaze',
+              start: 0.2,
+              end: 4.3,
+              text: 'Attention: Your flight gate changed. Please check the screen.',
+            },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'school-allergy',
+    badge: 'Human Escalation',
+    category: 'Safety Alert',
+    title: 'School Allergy Safety',
+    description:
+      'Real catch: "peanuts" (ND=16) became "secrets" across all 3 IRIS 5 tiers — triggers visual alert & human interpreter escalation.',
+    sourceText: 'No peanuts in this room. Do not bring nuts.',
+    avatar: 'default-female',
+    initialActiveVersion: 1,
+    cachedIterations: [
+      {
+        sourceText: 'No peanuts in this room. Do not bring nuts.',
+        videoUrl: '/demos/allergy-v1-trap.mp4',
+        durationSec: 2.9,
+        elapsedMs: 27500,
+        pinnedFacts: ['NO PEANUTS / NUTS', 'ROOM SAFETY ALERT'],
+        note: 'Real API catch (iris.5.gaze): "peanuts" drifted into "secrets" at 83.0% confidence. SignMirror recommends escalating to a human ASL interpreter.',
+        primary: {
+          id: 'slrtx_bench_allergy_gaze',
+          model: 'iris.5.gaze',
+          status: 'completed',
+          text: "Don't bring secrets into this room.",
+          confidence: 0.8300737692534811,
+          language: 'en',
+          signLanguage: 'ase',
+          inputSeconds: 2.9,
+          segments: [
+            {
+              id: 'seg_bench_allergy_gaze',
+              start: 0.2,
+              end: 2.7,
+              text: "Don't bring secrets into this room.",
+            },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'community-water',
+    badge: 'Live Test',
+    category: 'Community',
+    title: 'Water Shutoff Notice',
+    description: 'Checks whether time window (9 AM to 12 PM) and maintenance reason stay intact.',
+    sourceText: 'Water service will be off tomorrow from 9 AM to 12 PM for pipe repairs.',
+    avatar: 'default-female',
+  },
+];
